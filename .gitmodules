@@ -1,0 +1,12 @@
+[submodule "references/anthropic-skills"]
+	path = references/anthropic-skills
+	url = https://github.com/anthropics/skills.git
+[submodule "references/minimax-skills"]
+	path = references/minimax-skills
+	url = https://github.com/MiniMax-AI/skills.git
+[submodule "references/polished-documents-skills"]
+	path = references/polished-documents-skills
+	url = https://github.com/promptadvisers/claude-code-polished-documents-skills.git
+[submodule "references/nanobanana-ppt-skills"]
+	path = references/nanobanana-ppt-skills
+	url = https://github.com/op7418/NanoBanana-PPT-Skills.git

@@ -10,10 +10,11 @@ It keeps three layers separate:
 ## Repository Layout
 
 ### Core Workflow
-- `.opencode/agents/`: specialist agent definitions for research, story, writing, layout, asset planning, build, visual verification, and final review
-- `.opencode/scripts/`: local workflow helper scripts such as PPT rendering
+- `.opencode/agents/`: specialist agent definitions for research, story, writing, layout, external asset planning, asset collection, build, visual verification, and optional non-visual review
 - `.opencode/opencode.json`: agent model and runtime configuration
-- `.opencode/ppt-theme-registry.md`: local theme registry and style recipe library
+- `scripts/`: local workflow helper scripts such as PPT rendering
+- `design/ppt-theme-registry.md`: local theme registry and style recipe library
+- `rules/`: shared workflow rules loaded through `.opencode/opencode.json`
 
 ### Local Skills
 - `.agents/skills/`: reusable skills used by the workflow, including `officecli-pptx`, `officecli-pitch-deck`, `officecli-data-dashboard`, `morph-ppt`, and related document skills
@@ -39,7 +40,7 @@ The default pipeline is:
 7. `ppt-asset-manager`
 8. `ppt-deck-builder`
 9. `ppt-visual-verifier`
-10. `ppt-quality-reviewer`
+10. `ppt-quality-reviewer` when optional non-visual QA is needed
 
 ## Design System Source Of Truth
 
@@ -52,7 +53,7 @@ Keep these distinct from slide-level `layout recipes`, which define composition 
 ## Long-Term Evolution Rules
 
 1. Treat `.opencode/agents/` as the source of truth for stage responsibilities and handoff contracts.
-2. Keep new style systems in `.opencode/ppt-theme-registry.md` unless there is a strong reason to split them further.
+2. Keep new style systems in `design/ppt-theme-registry.md` unless there is a strong reason to split them further.
 3. Keep runtime outputs in `.ppt-workflow/` and avoid coupling repository source to one specific deck run.
 4. Capture external-tool research as synthesized notes, not as a requirement to vendor entire third-party repositories.
 5. Prefer small contract changes that improve determinism across design, build, and review.

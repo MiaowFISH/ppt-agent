@@ -1,11 +1,24 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    "AGENTS.md",
+    "rules/SKILL-ROUTING.md",
+    "rules/RUNTIME-CHECKS.md",
+    "rules/TIMEOUT-POLICY.md",
+    "rules/THEME-CONTRACT.md"
+  ],
   "agent": {
+    "ppt-orchestrator": {
+      "model": "paid-bytecat-codex/gpt-5.4"
+    },
     "ppt-layout-designer": {
       "model": "github-copilot/gemini-3-flash-preview"
     },
     "ppt-visual-verifier": {
       "model": "github-copilot/gemini-3-flash-preview"
+    },
+    "ppt-quality-reviewer": {
+      "model": "paid-bytecat-codex/gpt-5.4"
     },
     "ppt-visual-planner": {
       "model": "github-copilot/gemini-3.1-pro-preview"

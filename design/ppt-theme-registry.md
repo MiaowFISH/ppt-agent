@@ -6,7 +6,7 @@ Use it as a stable design-system reference for:
 - `ppt-orchestrator` when offering style options
 - `ppt-layout-designer` when selecting a theme and token system
 - `ppt-deck-builder` when implementing the approved design spec
-- `ppt-visual-verifier` and `ppt-quality-reviewer` when checking theme and recipe compliance
+- `ppt-visual-verifier` when checking theme and recipe compliance in rendered slides
 
 ## Operating Rules
 

@@ -175,9 +175,9 @@ Then let `ppt-story-architect`, `ppt-layout-designer`, and `ppt-deck-builder` al
 
 This would reduce ambiguity in build and verification.
 
-### D. Strengthen Visual Verifier With Style Checks
+### D. Strengthen Review With Style Checks
 
-Extend `ppt-visual-verifier` so it also checks:
+Extend the final review stage so it also checks:
 - theme consistency
 - recipe consistency
 - page-type visual adequacy
@@ -230,7 +230,7 @@ If implementing incrementally, highest-value order is:
 
 1. add a local theme registry and style recipe library
 2. standardize slide-type vocabulary across outline, design, and build
-3. strengthen `ppt-visual-verifier` to validate style consistency, not just overlap/clipping
+3. strengthen the final reviewer to validate style consistency, not just overlap/clipping
 4. add a preset style-selection step before build approval
 5. optionally add a NanoBanana-style image/video branch for presentation-film outputs
 
