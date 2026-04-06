@@ -1,0 +1,18 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+
+# Python / Node caches
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.venv/
+node_modules/
+
+# Runtime deck workspace
+.ppt-workflow/
+
+# External reference clones are kept local for study, not versioned
+references/*
+!references/README.md
+!references/PPT-WORKFLOW-RESEARCH.md

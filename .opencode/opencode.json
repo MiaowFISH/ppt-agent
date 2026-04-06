@@ -1,0 +1,17 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agent": {
+    "ppt-layout-designer": {
+      "model": "github-copilot/gemini-3-flash-preview"
+    },
+    "ppt-visual-verifier": {
+      "model": "github-copilot/gemini-3-flash-preview"
+    },
+    "ppt-visual-planner": {
+      "model": "github-copilot/gemini-3.1-pro-preview"
+    },
+    "ppt-deck-builder": {
+      "model": "github-copilot/gemini-3.1-pro-preview"
+    }
+  }
+}
