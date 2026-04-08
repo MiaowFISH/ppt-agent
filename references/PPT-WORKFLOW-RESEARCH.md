@@ -1,246 +1,98 @@
 # PPT Workflow Research
 
-## Scope
+## Current Architecture Snapshot
 
-Local references reviewed:
-- `references/anthropic-skills`
-- `references/minimax-skills`
-- `references/polished-documents-skills`
-- `references/nanobanana-ppt-skills`
+This note reflects the current `ppt-agent` direction after aligning the workflow to `ppt-master`.
 
-Local workflow compared against:
-- `.opencode/agents/ppt-orchestrator.md`
-- `.opencode/agents/ppt-layout-designer.md`
-- `.opencode/agents/ppt-visual-planner.md`
-- `.opencode/agents/ppt-deck-builder.md`
-- `.opencode/agents/ppt-visual-verifier.md`
-- `.opencode/agents/ppt-quality-reviewer.md`
+Core decisions:
+- `ppt-master` is the default PPT generation engine
+- `ppt-agent` focuses on orchestration, upstream artifact quality, and post-generation visual verification
+- `CONTENT.md` is the content truth source and should be written in a `ppt-master`-friendly slide structure
+- `DESIGN-SPEC.md` is the project-level design brief and should be written for `ppt-master`, not as a token registry
+- real asset sourcing stays inside `ppt-agent` through `ppt-asset-curator`
+- reusable template creation is a separate manual workflow, not part of the default deck pipeline
 
-## What The External References Do Well
+## Default Deck Workflow
 
-### Anthropic PPTX Skill
+The default path is:
 
-Key strengths:
-- topic-informed palette selection rather than generic defaults
-- explicit visual QA loop after generation
-- render-to-image verification guidance
-- strong anti-boring design bias and repeated warnings against generic bullet slides
-- reusable `theme-factory` with curated themes and font pairings
+1. `ppt-orchestrator`
+2. `ppt-researcher`
+3. `ppt-story-architect`
+4. `ppt-slide-writer`
+5. `ppt-design-director`
+6. `ppt-asset-curator` when real assets are needed
+7. `ppt-orchestrator` emits `.ppt-workflow/PPT-MASTER-PROMPT.md`
+8. user runs `ppt-master`
+9. `ppt-visual-verifier`
+10. `ppt-quality-reviewer` when optional non-visual QA is needed
 
-Useful files:
-- `anthropic-skills/skills/pptx/SKILL.md`
-- `anthropic-skills/skills/theme-factory/SKILL.md`
+What changed from earlier ideas:
+- removed token-first workflow design
+- removed `ppt-visual-planner` from the main path
+- removed `ppt-deck-builder` from the main path
+- renamed `ppt-layout-designer` to `ppt-design-director`
+- renamed `ppt-asset-manager` to `ppt-asset-curator`
+- replaced bridge-heavy integration with direct `ppt-master` handoff artifacts
 
-### MiniMax PPTX Generator / Plugin
+## Role Boundaries
 
-Key strengths:
-- separates orchestration, design tokens, page types, and single-slide generation
-- uses explicit style recipes: Sharp / Soft / Rounded / Pill
-- uses a strict theme object contract to reduce drift during slide generation
-- modular compile flow: one slide file per page plus a deterministic compile step
-- emphasizes page-type classification and layout variety
+### `ppt-design-director`
 
-Useful files:
-- `minimax-skills/skills/pptx-generator/SKILL.md`
-- `minimax-skills/plugins/pptx-plugin/skills/ppt-orchestra-skill/SKILL.md`
-- `minimax-skills/plugins/pptx-plugin/skills/design-style-skill/SKILL.md`
-- `minimax-skills/plugins/pptx-plugin/skills/color-font-skill/SKILL.md`
-- `minimax-skills/plugins/pptx-plugin/skills/slide-making-skill/SKILL.md`
+This role does not build slides.
+It defines the project-level design brief for `ppt-master`:
+- whether to use an existing template or `free_design`
+- which presentation modes each slide should emphasize
+- density and layout guidance
+- chart and image strategy
+- anti-patterns to avoid
 
-### Polished Documents
+### `ppt-asset-curator`
 
-Key strengths:
-- explicit brand catalog with recognizable visual personalities
-- structured brand metadata: colors, typography, radius, spacing, personality
-- good fit for enterprise and consulting-style preset themes
+This role handles real-world asset sourcing:
+- user-provided assets
+- approved first-party media
+- approved external stock or public-source assets
+- download, selection, traceability, and licensing notes
 
-Useful files:
-- `polished-documents-skills/.claude/skills/document-polisher/SKILL.md`
-- `polished-documents-skills/.claude/skills/document-polisher/brands/mckinsey.md`
-- `polished-documents-skills/.claude/skills/document-polisher/brands/stripe.md`
+It complements `ppt-master` image generation instead of replacing it.
 
-### NanoBanana PPT Skills
+### `ppt-template-designer`
 
-Key strengths:
-- image-first slide generation for visually expressive decks
-- supports AI-generated visuals and transition video pipeline
-- already uses Gemini image generation and FFmpeg-based video composition
-- strong fit for keynote-like storytelling, launch decks, and motion-heavy output
+This role is manual-only.
 
-Useful files:
-- `nanobanana-ppt-skills/README.md`
-- `nanobanana-ppt-skills/SKILL.md`
+Use it only when the team explicitly wants a new reusable `ppt-master` template asset.
+It does not belong to the orchestrated deck workflow.
 
-## Gaps In The Local Workflow
+Its purpose is to produce:
+- `.ppt-workflow/TEMPLATE-BRIEF.md`
+- `.ppt-workflow/TEMPLATE-MASTER-PROMPT.md`
 
-### 1. Theme Selection Is Still Too Implicit
+The user then runs the prompt in `ppt-master`'s template workflow.
 
-Current local flow has `ppt-layout-designer`, but it does not yet expose:
-- a named theme catalog
-- a theme preview / selection step
-- a stable token contract carried into build
+## Why This Shape Won
 
-Impact:
-- design quality depends too much on free-form judgment
-- consistency can drift between stages
+Compared with the earlier local-first build ideas, this structure is better because:
+- it keeps the strongest deck-generation capability in `ppt-master`
+- it avoids maintaining a parallel builder stack inside `ppt-agent`
+- it preserves `ppt-agent`'s strengths in research, writing, workflow control, and render-based QA
+- it keeps reusable template work available without forcing it into every deck run
 
-### 2. Design System Tokens Are Not Yet Formalized Enough
+## Reference Inputs Still Worth Using
 
-Current local `DESIGN-SPEC.md` is directionally good, but it lacks a strict token contract similar to MiniMax.
+These local references still matter, but only as inspiration or vocabulary sources:
+- `references/polished-documents-skills/` for style language and brand cues
+- `ppt-master` template library for selection and design-pattern reference
+- `ppt-master` create-template workflow for reusable template creation
 
-Missing pieces:
-- named recipe set
-- formal palette keys
-- component-level radius / padding / spacing tokens
-- badge / footer / section-divider conventions
+They are no longer a reason to maintain a token registry or a local deck builder abstraction.
 
-### 3. Build Path Selection Is Better, But Build Contracts Are Still Loose
+## Near-Term Guidance
 
-Current workflow now supports `officecli-pptx`, `officecli-pitch-deck`, and `morph-ppt`, but the build stage still lacks:
-- a normalized theme object contract
-- a slide-type contract that all builders must follow
-- explicit component recipe mapping by slide type
+Prefer improving these areas next:
 
-### 4. Visual Verification Exists, But Style Compliance Could Be Stronger
-
-Current local workflow now has render-based verification, but it still does not explicitly verify:
-- whether the chosen theme was applied consistently
-- whether layout recipe drift occurred slide to slide
-- whether page-type expectations were satisfied
-
-### 5. No Explicit Brand / Style Library For The User To Choose From
-
-Polished Documents shows the value of a small but recognizable brand/style catalog.
-Current local flow can recommend style directions, but it does not yet provide:
-- a preset style menu
-- consulting / editorial / product / tech presets
-- a standard mapping from deck scenario to style family
-
-### 6. No Motion-Heavy Alternate Output Path
-
-Current local workflow supports Morph, but it does not yet offer a separate image/video-first path like NanoBanana for:
-- launch videos
-- looping cover animations
-- slide-to-slide transition clips
-- interactive playback deliverables
-
-## Recommended Enhancements
-
-### A. Add A Theme Registry Layer
-
-Add a local theme registry consumed by `ppt-layout-designer` and `ppt-deck-builder`.
-
-Minimum shape:
-- theme id
-- scenario tags
-- palette tokens
-- font pairing
-- radius / spacing recipe
-- recommended build path
-
-Suggested starter themes:
-- `consulting-sharp` inspired by McKinsey
-- `tech-stripe` inspired by Stripe
-- `executive-midnight` inspired by Anthropic Midnight Executive / Ocean-style palettes
-- `product-rounded` inspired by MiniMax Rounded
-
-### B. Add Explicit Style Recipes
-
-Promote these from implicit guidance into enforced recipe names:
-- `sharp`
-- `soft`
-- `rounded`
-- `pill`
-
-Each recipe should define:
-- page margins
-- block spacing
-- card radius
-- image radius
-- badge style
-- chart/table styling hints
-
-This is the most direct improvement to local consistency.
-
-### C. Add Slide-Type Contracts To The Build Stage
-
-Normalize page types across the workflow:
-- cover
-- toc
-- section-divider
-- content
-- summary
-
-Then let `ppt-story-architect`, `ppt-layout-designer`, and `ppt-deck-builder` all speak the same slide-type vocabulary.
-
-This would reduce ambiguity in build and verification.
-
-### D. Strengthen Review With Style Checks
-
-Extend the final review stage so it also checks:
-- theme consistency
-- recipe consistency
-- page-type visual adequacy
-- whether actual rendered slides match the intended style family
-
-The MiniMax `vision-analysis` skill is a good model for image-review prompt structure.
-
-### E. Add A Brand / Preset Selection Step
-
-Before build readiness approval, let the user select from a compact preset list when they have not specified a style.
-
-Suggested menu families:
-- Consulting
-- Executive Report
-- Tech Product
-- Product Launch
-- Editorial
-- Education / Friendly
-
-This combines Anthropic theme-factory and Polished Documents strengths.
-
-### F. Add An Optional NanoBanana-Style Visual Mode
-
-Do not replace the current PPT-first workflow.
-Instead, add an alternate output mode for when the user wants:
-- image-first decks
-- motion-heavy storytelling
-- video exports
-- stylized AI visuals
-
-This should be a separate branch rather than the default path.
-
-### G. Add A Deterministic Build Manifest
-
-Borrow the MiniMax compile mentality even if the local build stays on OfficeCLI.
-
-Create a build manifest that records:
-- theme id
-- recipe id
-- slide types
-- asset usage by slide
-- chosen build engine
-- verification status
-
-This would make the workflow easier to debug and audit.
-
-## Best Near-Term Changes
-
-If implementing incrementally, highest-value order is:
-
-1. add a local theme registry and style recipe library
-2. standardize slide-type vocabulary across outline, design, and build
-3. strengthen the final reviewer to validate style consistency, not just overlap/clipping
-4. add a preset style-selection step before build approval
-5. optionally add a NanoBanana-style image/video branch for presentation-film outputs
-
-## Summary
-
-The local workflow is already stronger than most external skills in orchestration quality.
-The biggest remaining opportunity is not end-to-end automation, but stronger design-system formalization.
-
-External references suggest this direction:
-- Anthropic: theme curation + aggressive visual QA
-- MiniMax: strict design tokens + page-type modularity + deterministic build contracts
-- Polished Documents: recognizable brand presets
-- NanoBanana: separate image/video-first branch for motion-heavy storytelling
+1. strengthen `CONTENT.md` slide structure so `ppt-master` needs less guesswork
+2. tighten `DESIGN-SPEC.md` language around per-slide presentation modes and image status
+3. make `PPT-MASTER-PROMPT.md` more reproducible and less hand-edited
+4. improve `VISUAL-REVIEW.md` classification of failures into content, design-brief, asset, or generation issues
+5. refine the manual `ppt-template-designer` path only when repeated template requests reveal missing fields

@@ -1,19 +1,19 @@
 # PPT Agent Workflow
 
-This repository contains a local, multi-agent PPT production workflow designed to evolve over time.
+This repository contains a local, multi-agent PPT preparation and verification workflow built around `ppt-master` as the default generation engine.
 
 It keeps three layers separate:
 - workflow orchestration and agent contracts
-- reusable local skills and helper scripts
-- runtime artifacts and external references
+- runtime artifacts prepared for `ppt-master`
+- local references and helper scripts used for review or asset work
 
 ## Repository Layout
 
 ### Core Workflow
-- `.opencode/agents/`: specialist agent definitions for research, story, writing, layout, external asset planning, asset collection, build, visual verification, and optional non-visual review
+- `.opencode/agents/`: specialist agent definitions for research, story, slide writing, design direction, asset curation, visual verification, optional non-visual review, and a manual-only reusable template designer
 - `.opencode/opencode.json`: agent model and runtime configuration
 - `scripts/`: local workflow helper scripts such as PPT rendering
-- `design/ppt-theme-registry.md`: local theme registry and style recipe library
+- `design/ppt-style-reference.md`: style references and template-selection guidance for `ppt-master`
 - `rules/`: shared workflow rules loaded through `.opencode/opencode.json`
 
 ### Local Skills
@@ -35,32 +35,56 @@ The default pipeline is:
 2. `ppt-researcher`
 3. `ppt-story-architect`
 4. `ppt-slide-writer`
-5. `ppt-layout-designer`
-6. `ppt-visual-planner`
-7. `ppt-asset-manager`
-8. `ppt-deck-builder`
-9. `ppt-visual-verifier`
-10. `ppt-quality-reviewer` when optional non-visual QA is needed
+5. `ppt-design-director`
+6. `ppt-asset-curator` when real assets are needed
+7. `ppt-orchestrator` emits `PPT-MASTER-PROMPT.md` for the user to run in `ppt-master`
+8. `ppt-visual-verifier`
+9. `ppt-quality-reviewer` when optional non-visual QA is needed
 
-## Design System Source Of Truth
+`ppt-template-designer` is not part of this default pipeline.
+It is a manual-only specialist used when the user explicitly wants to create a new reusable `ppt-master` template.
 
-The design system now relies on two explicit layers:
-- `theme_id`: palette, typography, and high-level visual identity
-- `style_recipe_id`: spacing, radius, density, and component token system
+## Manual Template Workflow
 
-Keep these distinct from slide-level `layout recipes`, which define composition patterns per slide type.
+Use `ppt-template-designer` only for reusable template creation.
+
+Its outputs live under `.ppt-workflow/` and are separate from normal deck-generation artifacts:
+- `TEMPLATE-BRIEF.md`
+- `TEMPLATE-MASTER-PROMPT.md`
+
+The intended path is:
+
+1. user manually calls `ppt-template-designer`
+2. the agent prepares `TEMPLATE-BRIEF.md`
+3. the agent prepares `TEMPLATE-MASTER-PROMPT.md`
+4. user runs the prompt in `ppt-master`'s template workflow
+
+## Main Handoff Contract
+
+The main contract is no longer token-based.
+
+`CONTENT.md` should describe what each slide needs to communicate in a `ppt-master`-friendly structure.
+
+`DESIGN-SPEC.md` should describe:
+- whether to use an existing template or `free_design`
+- template choice and rationale when applicable
+- audience, use case, page-count target, and visual direction
+- layout guidance, chart guidance, and image strategy
+- image resource list with `Existing`, `Pending`, or `Placeholder` status
+
+`PPT-MASTER-PROMPT.md` is the final handoff artifact the user can copy into `ppt-master`.
 
 ## Long-Term Evolution Rules
 
 1. Treat `.opencode/agents/` as the source of truth for stage responsibilities and handoff contracts.
-2. Keep new style systems in `design/ppt-theme-registry.md` unless there is a strong reason to split them further.
-3. Keep runtime outputs in `.ppt-workflow/` and avoid coupling repository source to one specific deck run.
-4. Capture external-tool research as synthesized notes, not as a requirement to vendor entire third-party repositories.
-5. Prefer small contract changes that improve determinism across design, build, and review.
+2. Keep runtime outputs in `.ppt-workflow/` and avoid coupling repository source to one specific deck run.
+3. Capture external-tool research as synthesized notes, not as a requirement to vendor entire third-party repositories.
+4. Prefer small contract changes that improve determinism across handoff and review.
+5. Keep `ppt-master` integration prompt-first unless there is a concrete need to automate tighter coupling later.
+6. Keep reusable template creation outside the default deck pipeline unless the user explicitly asks for it.
 
 ## Suggested Next Enhancements
 
-1. Standardize slide-type contracts across outline, design, build, and review.
-2. Add a deterministic build manifest for deck-level traceability.
-3. Expand render-based verification to enforce style consistency by slide type.
-4. Add a compact preset selection step in the orchestrator when style is unspecified.
+1. Add a reusable `PPT-MASTER-PROMPT.md` template generator script if manual prompt assembly becomes repetitive.
+2. Expand the manual `ppt-template-designer` path only if repeated template-creation work reveals missing brief fields or validation steps.
+3. Expand render-based verification to classify issues by `content`, `design-brief`, `asset`, or `ppt-master-output`.

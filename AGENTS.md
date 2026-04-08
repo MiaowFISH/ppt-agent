@@ -14,11 +14,16 @@
 - `.ppt-workflow/CONTENT.md`
 - `.ppt-workflow/DESIGN-SPEC.md`
 - `.ppt-workflow/ASSET-MANIFEST.md`
+- `.ppt-workflow/PPT-MASTER-PROMPT.md`
 - `.ppt-workflow/VISUAL-REVIEW.md`
 - `.ppt-workflow/REVIEW.md` when optional non-visual QA is used
 - `.ppt-workflow/assets/`
-- `.ppt-workflow/build/`
 - `.ppt-workflow/rendered-slides/`
+
+## Manual-Only Template Artifacts
+
+- `.ppt-workflow/TEMPLATE-BRIEF.md`
+- `.ppt-workflow/TEMPLATE-MASTER-PROMPT.md`
 
 ## Cross-Agent Rules
 
@@ -28,10 +33,11 @@
 - prefer the smallest sufficient workflow for the request; do not route every stage if the task is a narrow revision
 - subagents must not call other subagents directly
 - subagents must return findings, blockers, and recommended context back to `ppt-orchestrator`, which owns all routing and rework planning
+- `ppt-template-designer` is manual-only and should not be inserted into the default orchestrated deck workflow
 
 ## Content Stability Marker
 
-When `ppt-slide-writer` believes the copy is ready for design/build decisions, it should mark this in `CONTENT.md` with:
+When `ppt-slide-writer` believes the copy is ready for `ppt-master` handoff decisions, it should mark this in `CONTENT.md` with:
 
 `content_stable: true`
 

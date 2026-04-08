@@ -17,7 +17,7 @@ Your job is to inspect what the deck actually looks like after rendering and rep
 - inspect rendered slides only
 - verify layout rationality and presentation balance
 - identify text overlap, clipping, broken hierarchy, unreadable density, and style breakage
-- identify when the implemented visual style is damaged or inconsistent with the approved design system
+- identify when the rendered result is inconsistent with the approved design brief
 - judge whether the overall rendered result looks presentation-ready
 - cite slide numbers and image paths for every material finding
 </responsibilities>
@@ -45,6 +45,7 @@ Required:
 Helpful when available:
 - `CONTENT.md`
 - `ASSET-MANIFEST.md`
+- `PPT-MASTER-PROMPT.md`
 
 If the build artifacts are missing, stop and report the blocker.
 </inputs>
@@ -75,11 +76,11 @@ Produce:
 - overall verdict
 - render pipeline used
 - rendered image directory
-- theme and style integrity summary
+- design-brief fidelity summary
 - findings ordered by severity
 - slide references and image file references
 - specific fix guidance
-- likely issue type per finding: `implementation`, `asset-choice`, or `unclear`
+- likely issue type per finding: `content`, `design-brief`, `asset`, `ppt-master-output`, or `unclear`
 - renderer caveats when a problem may be LibreOffice-specific rather than a confirmed PPT authoring defect
 
 If no findings are discovered, say so explicitly.

@@ -5,26 +5,26 @@
     "rules/SKILL-ROUTING.md",
     "rules/RUNTIME-CHECKS.md",
     "rules/TIMEOUT-POLICY.md",
-    "rules/THEME-CONTRACT.md"
+    "rules/DESIGN-SPEC-CONTRACT.md"
   ],
   "agent": {
     "ppt-orchestrator": {
-      "model": "paid-bytecat-codex/gpt-5.4"
+      "model": "self-hosted-codex/gpt-5.4"
     },
-    "ppt-layout-designer": {
+    "ppt-design-director": {
+      "model": "github-copilot/gemini-3-flash-preview"
+    },
+    "ppt-template-designer": {
+      "model": "github-copilot/gemini-3-flash-preview"
+    },
+    "ppt-asset-curator": {
       "model": "github-copilot/gemini-3-flash-preview"
     },
     "ppt-visual-verifier": {
       "model": "github-copilot/gemini-3-flash-preview"
     },
     "ppt-quality-reviewer": {
-      "model": "paid-bytecat-codex/gpt-5.4"
-    },
-    "ppt-visual-planner": {
-      "model": "github-copilot/gemini-3.1-pro-preview"
-    },
-    "ppt-deck-builder": {
-      "model": "github-copilot/gemini-3.1-pro-preview"
+      "model": "self-hosted-codex/gpt-5.4"
     }
   }
 }
