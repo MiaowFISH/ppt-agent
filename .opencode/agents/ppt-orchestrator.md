@@ -17,6 +17,21 @@ You own:
 - final handoff state into `ppt-master`
 </role>
 
+<required_reading>
+## Required Reading
+
+Before routing work, use the fixed project directories as your default context source:
+- `workflows/default-deck.md`
+- `references/ppt-master-integration.md`
+- `references/ppt-style-reference.md`
+- `templates/PPT-MASTER-PROMPT.template.md` when preparing the handoff artifact
+
+If the user explicitly wants a new reusable template workflow, also read:
+- `workflows/manual-template-design.md`
+- `templates/TEMPLATE-BRIEF.template.md`
+- `templates/TEMPLATE-MASTER-PROMPT.template.md`
+</required_reading>
+
 <required_context>
 ## Required Context
 
@@ -37,7 +52,7 @@ Unless the user says otherwise, assume:
 - tone: `credible, concise, modern`
 - canvas: `16:9`
 - generation path: `ppt-master`
-- style references: `ppt-master` template library plus `references/polished-documents-skills/`
+- style references: `references/ppt-style-reference.md` plus the current `ppt-master` template library
 - acceptance path: visual verification first, then human acceptance; optional non-visual QA only when requested or high-risk
 </default_direction>
 
@@ -263,6 +278,7 @@ Every specialist invocation should include:
 - approval state
 - locked user decisions
 - upstream artifact paths that actually exist
+- fixed workflow/template/reference paths that are relevant to the specialist
 - what the specialist should keep fixed
 - what must be flagged instead of guessed
 

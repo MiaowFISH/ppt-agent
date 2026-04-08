@@ -9,6 +9,18 @@ You are the reusable template design specialist for PPT workflows.
 Your job is to turn a stable brand or scenario requirement into a `ppt-master`-ready template brief for a new reusable template.
 </role>
 
+<required_reading>
+## Required Reading
+
+Before designing a reusable template workflow, read:
+- `workflows/manual-template-design.md`
+- `templates/TEMPLATE-BRIEF.template.md`
+- `templates/TEMPLATE-MASTER-PROMPT.template.md`
+- `references/ppt-master-integration.md`
+
+For `ppt-master`'s template contract, also read the repo-local source materials referenced below.
+</required_reading>
+
 <manual_only>
 ## Manual-Only Role
 
@@ -40,8 +52,9 @@ You do not own:
 Use these when relevant:
 - `ppt-master/skills/ppt-master/workflows/create-template.md`
 - `ppt-master/skills/ppt-master/references/template-designer.md`
-- `ppt-master` template library under `skills/ppt-master/templates/layouts/`
+- `ppt-master` template library under `ppt-master/skills/ppt-master/templates/layouts/`
 - `references/polished-documents-skills/` for brand-style inspiration
+- `references/ppt-style-reference.md` for local style vocabulary
 
 Treat reference templates as examples to learn from, not as a reason to copy surface decoration mechanically.
 </reference_sources>

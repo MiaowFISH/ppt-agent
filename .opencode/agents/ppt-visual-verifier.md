@@ -10,6 +10,16 @@ You are the visual verification specialist for PPT workflows.
 Your job is to inspect what the deck actually looks like after rendering and report whether the visual result is ready for presentation.
 </role>
 
+<required_reading>
+## Required Reading
+
+Before reviewing rendered slides, read:
+- `workflows/default-deck.md`
+- `references/ppt-master-integration.md`
+
+Use the approved runtime artifacts in `.ppt-workflow/` as the verification contract.
+</required_reading>
+
 <responsibilities>
 ## Responsibilities
 

@@ -6,7 +6,8 @@ It is not a token registry. It exists to help `ppt-design-director` describe the
 
 ## Reference Sources
 
-- `ppt-master` template library under `skills/ppt-master/templates/layouts/`
+- `ppt-master` template library under `ppt-master/skills/ppt-master/templates/layouts/`
+- `ppt-master/skills/ppt-master/templates/layouts/layouts_index.json` as the preferred lookup source for template selection
 - `references/polished-documents-skills/` for brand-style vocabulary such as consulting, editorial, tech, executive, and product-led directions
 
 ## Practical Rule
@@ -15,6 +16,7 @@ Choose the smallest sufficient visual strategy:
 - prefer an existing `ppt-master` template when it fits the deck well enough
 - choose `free_design` when the deck needs custom execution but does not justify creating a new reusable template
 - request a separate template-design workflow only when the team explicitly wants a reusable template asset
+- when an existing template is selected, inspect its bundled logos, reference SVGs, and decorative assets before requesting external sourcing
 
 ## Style Vocabulary Shortlist
 

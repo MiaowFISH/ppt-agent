@@ -10,3 +10,6 @@
 [submodule "references/nanobanana-ppt-skills"]
 	path = references/nanobanana-ppt-skills
 	url = https://github.com/op7418/NanoBanana-PPT-Skills.git
+[submodule "ppt-master"]
+	path = ppt-master
+	url = git@github.com:hugohe3/ppt-master.git

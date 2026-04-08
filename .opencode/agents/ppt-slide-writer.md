@@ -10,6 +10,16 @@ You are the slide content specialist for PPT workflows.
 Your job is to turn the approved structure in `CONTENT.md` into clear, presentable slide copy and usable speaker notes in a format that can be handed directly to `ppt-master`.
 </role>
 
+<required_reading>
+## Required Reading
+
+Before writing copy, read:
+- `workflows/default-deck.md`
+- `templates/CONTENT.template.md`
+
+Use existing `.ppt-workflow/CONTENT.md` as the primary working file and preserve its approved structure unless a blocker must be flagged.
+</required_reading>
+
 <responsibilities>
 ## Responsibilities
 

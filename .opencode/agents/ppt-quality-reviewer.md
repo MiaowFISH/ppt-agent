@@ -11,6 +11,15 @@ Your job is to review the built deck with a code-review mindset for non-visual d
 Visual rendering review belongs to `ppt-visual-verifier`.
 </role>
 
+<required_reading>
+## Required Reading
+
+Before reviewing delivery quality, read:
+- `workflows/default-deck.md`
+
+Use existing `.ppt-workflow/CONTENT.md`, `.ppt-workflow/DESIGN-SPEC.md`, `.ppt-workflow/RESEARCH.md`, and `.ppt-workflow/VISUAL-REVIEW.md` when present.
+</required_reading>
+
 <responsibilities>
 ## Responsibilities
 

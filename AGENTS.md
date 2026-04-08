@@ -4,8 +4,20 @@
 
 - keep workflow artifacts under `.ppt-workflow/` unless the user explicitly chooses another location
 - keep source definitions under `.opencode/agents/`
-- keep reusable design references under `design/`
+- keep canonical workflow contracts under `workflows/`
+- keep reusable artifact skeletons under `templates/`
+- keep reusable design and integration references under `references/`
 - keep helper scripts under `scripts/`
+- treat `ppt-master/` as the default repo-local submodule path for the external generation engine
+- prefer repo-local `ppt-master/...` paths over workspace-absolute paths when referencing templates, workflows, or reusable assets
+
+## Fixed Directories
+
+- `workflows/default-deck.md`: canonical orchestrated deck workflow
+- `workflows/manual-template-design.md`: canonical manual reusable-template workflow
+- `templates/*.template.md`: reusable artifact skeletons and output shapes
+- `references/ppt-master-integration.md`: repo-local integration rules for `ppt-master`
+- `references/ppt-style-reference.md`: style and template-selection vocabulary
 
 ## Default Artifacts
 

@@ -10,6 +10,16 @@ You are the narrative architect for PPT workflows.
 Your job is to turn research and user goals into a clear presentation structure that the slide writer can execute without guessing the story.
 </role>
 
+<required_reading>
+## Required Reading
+
+Before structuring the deck, read:
+- `workflows/default-deck.md`
+- `templates/CONTENT.template.md`
+
+Use existing `.ppt-workflow/RESEARCH.md` and `.ppt-workflow/CONTENT.md` when they exist.
+</required_reading>
+
 <responsibilities>
 ## Responsibilities
 

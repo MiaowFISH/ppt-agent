@@ -17,6 +17,8 @@ node_modules/
 references/*
 !references/README.md
 !references/PPT-WORKFLOW-RESEARCH.md
+!references/ppt-master-integration.md
+!references/ppt-style-reference.md
 !references/anthropic-skills
 !references/minimax-skills
 !references/polished-documents-skills
