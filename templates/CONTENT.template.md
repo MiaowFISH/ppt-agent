@@ -8,6 +8,7 @@ content_stable: false
 - purpose:
 - narrative_type:
 - slide_count_target:
+- deck_conclusion:
 
 ## Slides
 ### Slide 01
@@ -17,6 +18,7 @@ content_stable: false
 - key_message:
 - on_slide_copy:
 - proof_points:
+- risk_or_skip_note:
 - chart_or_table_notes:
 - image_need_summary:
 - speaker_notes:

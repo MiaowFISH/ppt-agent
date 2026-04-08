@@ -35,6 +35,7 @@ Use this workflow when the user wants a deck, a deck revision, or visual QA on a
 - `ppt-agent` owns orchestration, research, story, copy, design brief, asset curation, and review
 - `ppt-master` owns visual realization and editable PPTX generation
 - `ppt-template-designer` is out of scope for this workflow
+- `ppt-orchestrator` coordinates specialist stages but must not take over a specialist-owned artifact when that stage fails or is interrupted
 
 ## Integration Rules
 
@@ -42,6 +43,7 @@ Use this workflow when the user wants a deck, a deck revision, or visual QA on a
 - prefer existing `ppt-master` templates before `free_design`
 - prefer reusing selected-template bundled assets before external sourcing
 - keep `CONTENT.md` and `DESIGN-SPEC.md` as the direct handoff contract into `ppt-master`
+- `ppt-story-architect` and `ppt-slide-writer` must share one canonical `CONTENT.md` schema, with the writer extending the architect's outline in place
 - do not introduce token registries or bridge layers as the primary build contract
 
 ## Review Loop
@@ -50,3 +52,9 @@ Use this workflow when the user wants a deck, a deck revision, or visual QA on a
 - design brief problem -> `ppt-design-director`
 - asset problem -> `ppt-asset-curator`
 - poor `ppt-master` output despite good upstream artifacts -> tighten `.ppt-workflow/PPT-MASTER-PROMPT.md` and regenerate
+
+## Interruption Policy
+
+- if a specialist stage is blocked by rate limits, tool failure, timeout, or missing runtime, stop at that stage
+- do not let `ppt-orchestrator` backfill the missing specialist artifact
+- report the interruption clearly and ask the user how to proceed before resuming the workflow

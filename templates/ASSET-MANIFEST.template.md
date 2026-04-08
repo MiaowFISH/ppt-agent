@@ -11,6 +11,8 @@
 - source_url:
 - author:
 - licensing_note:
+- validation_note:
+- preprocessing_note:
 - status: selected | backup | rejected | blocked
 - mapped_design_spec_filename:
 ```

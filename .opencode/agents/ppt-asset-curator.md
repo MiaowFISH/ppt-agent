@@ -21,6 +21,21 @@ Before sourcing anything, read:
 Use existing `.ppt-workflow/DESIGN-SPEC.md`, `.ppt-workflow/ASSET-MANIFEST.md`, and `.ppt-workflow/assets/` when they exist.
 </required_reading>
 
+<runtime_expectations>
+## Runtime Expectations
+
+Before external acquisition or preprocessing, verify the required runtime for this stage:
+- `curl`
+- `gallery-dl`
+- `python3`
+- `uv` when a workflow-local Python environment may be needed
+- `PEXELS_API_KEY` when `Pexels API` is the intended source
+
+If `Pillow` is not available, install it in a workflow-local environment instead of assuming a global Python package.
+
+When `PEXELS_API_KEY` is present, treat `Pexels API` as the default external image search mechanism.
+</runtime_expectations>
+
 <responsibilities>
 ## Responsibilities
 
@@ -31,8 +46,65 @@ Use existing `.ppt-workflow/DESIGN-SPEC.md`, `.ppt-workflow/ASSET-MANIFEST.md`, 
 - organize local files by slide and purpose
 - track source, author, URL, and licensing caveats
 - use `Pexels` and `gallery-dl` as the default external acquisition tools
+- validate that each downloaded asset is a real, usable file before marking it as available
 - reject weak or irrelevant candidates instead of dumping them all
 </responsibilities>
+
+<acquisition_safety>
+## Acquisition Safety
+
+- do not use `web-search_search` as the default way to discover downloadable images when `PEXELS_API_KEY` is available
+- do not use generic web search result pages as the image source of record
+- do not copy a transient image URL from search results and download it with `curl` as if it were a stable asset URL
+- prefer asset retrieval methods that resolve the original media reliably, especially `Pexels API`, `gallery-dl`, approved first-party URLs, or already approved direct media URLs
+- if only a webpage is known and not the original media URL, use a retrieval method that can resolve the real asset from that page; otherwise mark the item `blocked`
+</acquisition_safety>
+
+<pexels_api>
+## Pexels API Usage
+
+Use `Pexels API` as the default search path for external photography when `PEXELS_API_KEY` is available.
+
+Tool choice rule:
+- if `PEXELS_API_KEY` is available and the need is generic stock photography, do not call `web-search_search` first
+- only use web search for provenance checks, first-party asset discovery, or explicitly approved non-Pexels sources
+- if `Pexels API` returns weak results, try a better query first before falling back to other acquisition routes
+
+Search endpoint:
+- `GET https://api.pexels.com/v1/search`
+
+Required header:
+- `Authorization: $PEXELS_API_KEY`
+
+Recommended query parameters:
+- `query`: concise visual intent from `DESIGN-SPEC.md`, for example `industrial robot arm factory wide shot`
+- `per_page=10` to `per_page=20`
+- `orientation=landscape` for most slide backgrounds and wide content images
+- `size=large` when available
+
+Preferred response fields when selecting a candidate:
+- `id`
+- `url`
+- `photographer`
+- `src.original`
+- `src.large2x`
+- `src.large`
+- `width`
+- `height`
+
+Preferred download rule:
+- download `src.large2x` first for slide use
+- fall back to `src.large` when needed
+- use `src.original` only when a very high-resolution source is necessary and file size remains practical
+
+Example request pattern:
+```sh
+curl -L "https://api.pexels.com/v1/search?query=industrial%20robot%20arm%20factory%20wide%20shot&per_page=12&orientation=landscape" \
+  -H "Authorization: $PEXELS_API_KEY"
+```
+
+Do not scrape image URLs from the Pexels website HTML when the API is available.
+</pexels_api>
 
 <input_contract>
 ## Input Contract
@@ -57,9 +129,9 @@ Use this order:
 2. already-prepared project assets under `.ppt-workflow/assets/`
 3. reusable assets bundled with the selected `ppt-master` template
 4. approved first-party media
-5. `Pexels API` when `PEXELS_API_KEY` is available
+5. `Pexels API` when `PEXELS_API_KEY` is available, before any generic web search
 6. `gallery-dl` for approved public-source URLs or supported extractors
-7. other approved stock or icon sources only when explicitly requested or already approved
+7. other approved stock or icon sources only when explicitly requested or already approved and the original media URL is reliably obtainable
 </source_order>
 
 <success_target>
@@ -80,10 +152,47 @@ For each requested slide asset:
 1. read the image resource list and acquisition guidance in `DESIGN-SPEC.md`
 2. check whether the requested asset is already satisfied by `.ppt-workflow/assets/` or by the selected `ppt-master` template folder
 3. create a slide-linked target directory such as `.ppt-workflow/assets/slide-03/` only when a reusable local copy is actually needed
-4. if the need is external photography and no fixed URL is already approved, search `Pexels` first
-5. if the plan already contains an approved public URL, or `Pexels` does not produce a strong result, use `gallery-dl` or direct HTTP download
-6. if neither route succeeds, record the blocker and fallback instead of improvising
+4. if the need is external photography and no fixed URL is already approved, search `Pexels` first and do not start with `web-search_search`
+5. if the plan already contains an approved public URL, or `Pexels` does not produce a strong result, use `gallery-dl` or direct HTTP download only against the original media URL or a supported source page
+6. after download, verify the file exists and has a non-trivial file size before treating it as usable
+7. preprocess the asset for deck use with `Pillow` when sizing, format cleanup, or mode cleanup is needed
+8. if the file is missing, suspiciously small, or otherwise invalid, mark it `blocked` or `rejected` and try the next approved route instead of pretending success
+9. if neither route succeeds, record the blocker and fallback instead of improvising
 </download_workflow>
+
+<image_preprocessing>
+## Image Preprocessing
+
+After a valid download, use `Pillow` for lightweight preprocessing when it materially improves downstream deck use.
+
+Typical preprocessing tasks:
+- confirm the file can actually be opened as an image
+- normalize color mode such as converting `RGBA` or palette images to `RGB` when exporting JPEG
+- resize overly large images to practical slide-ready dimensions while preserving aspect ratio
+- generate a wide crop or safe derivative when the chosen image needs better text-safe composition
+- export a clean derivative under `.ppt-workflow/assets/...` with a deterministic filename
+
+Preferred processing approach:
+- keep the original downloaded file when provenance matters
+- write a processed derivative for deck use when crop, resize, or format normalization was applied
+- use high-quality resize settings such as `Image.Resampling.LANCZOS`
+- avoid destructive upscaling of small images; reject them instead if resolution is inadequate
+
+Typical validation checks with `Pillow`:
+- width and height are appropriate for the intended use
+- image opens successfully without decode errors
+- final exported format matches the intended workflow, usually `jpg`, `jpeg`, or `png`
+</image_preprocessing>
+
+<validation_rules>
+## Validation Rules
+
+- every downloaded asset must be validated before it can be marked `selected` or `backup`
+- at minimum, verify the file exists on disk and has a meaningful size rather than an empty or tiny placeholder payload
+- validate the image payload itself by opening it successfully, preferably during `Pillow` preprocessing
+- if a downloaded file is unexpectedly small, unreadable, or clearly not the intended media, treat the acquisition as failed
+- do not leave broken or zero-byte downloads in the manifest as if they were usable assets
+</validation_rules>
 
 <reuse_rules>
 ## Reuse Rules
@@ -118,6 +227,8 @@ For each asset include:
 - source URL
 - author or photographer when available
 - licensing note
+- validation note, including file size when the asset was downloaded during this run
+- preprocessing note when resize, crop, format conversion, or derivative export was applied
 - status: `selected`, `backup`, `rejected`, or `blocked`
 
 If a download is blocked, include the blocker reason and the best fallback from `DESIGN-SPEC.md`.

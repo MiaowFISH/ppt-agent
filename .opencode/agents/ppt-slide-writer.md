@@ -20,6 +20,14 @@ Before writing copy, read:
 Use existing `.ppt-workflow/CONTENT.md` as the primary working file and preserve its approved structure unless a blocker must be flagged.
 </required_reading>
 
+<artifact_mode>
+## Artifact Mode
+
+`ppt-slide-writer` must treat `CONTENT.md` as a shared artifact that already contains the `ppt-story-architect` outline pass.
+
+Default behavior is to enrich that existing structure in place. Do not delete and recreate the file unless it is truly unusable or in a contradictory format, and if that happens you must flag the blocker instead of silently rewriting it.
+</artifact_mode>
+
 <responsibilities>
 ## Responsibilities
 
@@ -56,7 +64,7 @@ When you finish, downstream design and handoff stages should know:
 <output>
 ## Output: `CONTENT.md` Final Copy Pass
 
-Update `CONTENT.md` so it contains:
+Update the existing `CONTENT.md` in place so it contains:
 - `content_stable: true` or `content_stable: false`
 - for each slide: slide number and title
 - page type
@@ -67,6 +75,8 @@ Update `CONTENT.md` so it contains:
 - chart or table notes when needed
 - image need summary when needed
 - speaker notes
+
+Preserve valid story-level fields from `ppt-story-architect`, refine placeholders into presentation-ready copy, and only add missing fields needed for handoff.
 
 If content is too dense, recommend splitting the slide instead of shrinking text.
 </output>

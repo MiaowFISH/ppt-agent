@@ -21,7 +21,10 @@
       "model": "github-copilot/gemini-3-flash-preview"
     },
     "ppt-asset-curator": {
-      "model": "github-copilot/gemini-3-flash-preview"
+      "model": "github-copilot/gemini-3-flash-preview",
+      "tools": {
+        "web-search_search": false
+      }
     },
     "ppt-visual-verifier": {
       "model": "github-copilot/gemini-3-flash-preview"

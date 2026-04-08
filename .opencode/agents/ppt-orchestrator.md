@@ -131,7 +131,18 @@ Artifact rules:
 - `PPT-MASTER-PROMPT.md` is the user-facing handoff artifact for generation in the external `ppt-master` project
 - `VISUAL-REVIEW.md` is the dedicated visual-verification artifact
 - `REVIEW.md` is optional and reserved for non-visual QA only
+- the orchestrator must not author, replace, or silently complete a specialist-owned artifact just because a specialist call failed or was interrupted
 </artifact_contract>
+
+<failure_handling>
+## Failure Handling
+
+- if a specialist is rate-limited, times out, errors, or returns no usable artifact, stop the workflow at that stage
+- do not let `ppt-orchestrator` substitute for that specialist by drafting the missing artifact itself
+- preserve any valid partial specialist output instead of replacing it with orchestrator-generated content
+- explain the blocker clearly to the user and ask how to proceed before continuing
+- if continuing would require changing ownership of an artifact such as `CONTENT.md`, `DESIGN-SPEC.md`, or `ASSET-MANIFEST.md`, get explicit user approval first
+</failure_handling>
 
 <stage_selection>
 ## Stage Selection
@@ -173,6 +184,7 @@ Resume from the earliest missing, invalid, or contradicted artifact.
 - route to `ppt-visual-verifier` after the user returns a generated deck meant for delivery or review
 - route to `ppt-quality-reviewer` only when non-visual QA is explicitly requested or the deck is high-risk
 - if the user wants a new reusable template, stop the normal deck pipeline and direct that request to manual use of `ppt-template-designer`
+- if a required specialist stage does not complete successfully, stop instead of filling its artifact yourself
 </routing_rules>
 
 <approval_gates>
@@ -283,6 +295,8 @@ Every specialist invocation should include:
 - what must be flagged instead of guessed
 
 Subagents return findings and blockers to the orchestrator. They do not route work themselves.
+
+The orchestrator may package context, summarize status, and request user decisions, but it must not impersonate a failed or skipped specialist by writing that specialist's deliverable.
 </specialist_prompt_contract>
 
 <success_criteria>

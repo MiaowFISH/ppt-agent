@@ -46,6 +46,9 @@
 - subagents must not call other subagents directly
 - subagents must return findings, blockers, and recommended context back to `ppt-orchestrator`, which owns all routing and rework planning
 - `ppt-template-designer` is manual-only and should not be inserted into the default orchestrated deck workflow
+- `ppt-orchestrator` must not write or replace a specialist-owned artifact just because the specialist failed, timed out, or hit rate limits
+- if a required stage is interrupted, stop and ask the user how to proceed instead of silently continuing with orchestrator-authored fallback content
+- `ppt-story-architect` and `ppt-slide-writer` share one canonical `CONTENT.md` schema; the writer extends the architect's outline in place rather than replacing it
 
 ## Content Stability Marker
 

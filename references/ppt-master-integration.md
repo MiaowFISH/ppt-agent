@@ -29,6 +29,8 @@ This file defines the canonical repo-local integration points between `ppt-agent
 5. approved external sources
 6. `ppt-master` image generation for items still marked `Pending`
 
+Approved external acquisition should prefer reliable media retrieval methods such as `Pexels API`, `gallery-dl`, or already approved original media URLs. Do not treat generic web-search result image links as stable downloadable assets.
+
 ## Generation Boundary
 
 - `ppt-agent` prepares and validates artifacts
